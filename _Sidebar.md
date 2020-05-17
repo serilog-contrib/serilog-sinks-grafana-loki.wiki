@@ -8,5 +8,8 @@
 ## Configuration
 - [[Application settings]]
 
+## Features
+- [[Comparison with another Loki sinks]]
+
 ## Diagnostics
 - [[Common problems]]
