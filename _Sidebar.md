@@ -7,3 +7,6 @@
 
 ## Configuration
 - [[Application settings]]
+
+## Diagnostics
+- [[Common problems]]
