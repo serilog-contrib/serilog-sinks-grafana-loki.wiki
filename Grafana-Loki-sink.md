@@ -4,8 +4,7 @@ The non-durable sink will send log events to Grafana Loki. A non-durable sink wi
 
 ```csharp
 ILogger logger = new LoggerConfiguration()
-    .WriteTo.GrafanaLoki(
-        "http://localhost:3100")
+    .WriteTo.GrafanaLoki("http://localhost:3100")
     .CreateLogger();
 
 logger.Information("The god of the day is {@God}", odin)
