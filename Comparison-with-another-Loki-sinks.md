@@ -1,0 +1,11 @@
+This is not the only one sink for Grafana Loki. 
+
+You could find the feature comparison below.
+
+| Feature | [Serilog.Sinks.Grafana.Loki 3.0.0]() | [Serilog.Sinks.Loki 2.0.0](https://www.nuget.org/packages/Serilog.Sinks.Loki/) | [Adeptik.Serilog.Sinks.Loki 1.0.0](https://www.nuget.org/packages/Adeptik.Serilog.Sinks.Loki/) | [Serilog.Sinks.Loki.gRPC 1.0.14](https://www.nuget.org/packages/Serilog.Sinks.Loki.gRPC/) | [Serilog.Sinks.GrafanaLoki 1.0.0](https://www.nuget.org/packages/Serilog.Sinks.GrafanaLoki/) |
+| ------- | ------- | ------- | ------- | ------- | ------- |
+| Actual Loki API        | + |   |   | + | + |
+| Contextual labels      | + | + |   | + | + |
+| JSON configuration     | + |   | + |   | + |
+| Durable mode           | + |   |   |   |   |
+| Using System.Text.Json | + |   |   |   |   |
