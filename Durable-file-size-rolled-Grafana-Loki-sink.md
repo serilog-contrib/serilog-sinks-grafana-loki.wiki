@@ -49,6 +49,7 @@ The following arguments are available when creating a durable HTTP sink using ti
 - `bufferFileShared` - Allow the buffer file to be shared by multiple processes. Default value is false.
 - `retainedBufferFileCountLimit` - The maximum number of buffer files that will be retained, including the current buffer file. Under normal operation only 2 files will be kept, however if the log server is unreachable, the number of files specified by `retainedBufferFileCountLimit` will be kept on the file system. For unlimited retention, pass null. Default value is 31.
 - `labels` - The globals log event labels, which will be user for enriching all requests.
+- `excludedLabels` - Keys, which would be excluded from a the label list in a payload.
 - `credentials` - Authorization credentials.
 - `outputTemplate` - A message template describing the format used to write to the sink. Default value is `[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}`
 - `batchPostingLimit` - The maximum number of events to post in a single batch. Default value is 1000.
