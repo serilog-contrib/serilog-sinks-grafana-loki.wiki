@@ -46,6 +46,7 @@ The following arguments are available when creating a HTTP sink.
 
 - `uri` - The root URI of Loki.
 - `labels` - The globals log event labels, which will be user for enriching all requests.
+- `excludedLabels` - Keys, which would be excluded from a the label list in a payload.
 - `credentials` - Authorization credentials.
 - `outputTemplate` - A message template describing the format used to write to the sink. Default value is `[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}`
 - `batchPostingLimit` - The maximum number of events to post in a single batch. Default value is 1000.
