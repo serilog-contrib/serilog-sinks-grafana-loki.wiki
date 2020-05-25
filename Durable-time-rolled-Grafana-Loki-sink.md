@@ -27,7 +27,7 @@ Used in conjunction with [Serilog.Settings.Configuration](https://github.com/ser
       {
         "Name": "DurableGrafanaLokiUsingTimeRolledBuffers",
         "Args": {
-          "url": "http://localhost:3100",
+          "uri": "http://localhost:3100",
           "labels": [
             {
               "key": "app",
