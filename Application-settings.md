@@ -5,18 +5,19 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 ## Grafana Loki sink
 
 | Parameter name             | CLR type                | JSON type          | JSON remarks | JSON example |
-| -------------------------- | ----------------------- | -------------------| ------------ | ------------ |
-| `uri`                      | `string`                | `string`           |              |              |
-| `labels`                   | `IEnumerable<LokiLabel>`| `array of objects` |              |              |
-| `excludedLabels`           | `IEnumerable<string>`   | `array of strings` |              |              |
-| `credentials`              | `LokiCredentials`       | `object`           |              |              |
-| `outputTemplate`           | `string`                | `string`           |              |              |
-| `restrictedToMinimumLevel` | `LogEventLevel`         | `string`           | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
-| `batchPostingLimit`        | `int`                   | `integer`          |              |              |
-| `queueLimit`               | `int`                   | `integer`          |              |              |
-| `period`                   | `TimeSpan`              | `string`           | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
-| `textFormatter`            | `ITextFormatter`        | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `httpClient`               | `IHttpClient`           | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| -------------------------- | ------------------------ | -------------------| ------------ | ------------ |
+| `uri`                      | `string`                 | `string`           |              |              |
+| `labels`                   | `IEnumerable<LokiLabel>` | `array of objects` |              |              |
+| `filtrationMode`           | `LokiLabelFiltrationMode`| `string          ` | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_)              | "Include"             |
+| `filtrationLabels`         | `IEnumerable<string>`    | `array of strings` |              |              |
+| `credentials`              | `LokiCredentials`        | `object`           |              |              |
+| `outputTemplate`           | `string`                 | `string`           |              |              |
+| `restrictedToMinimumLevel` | `LogEventLevel`          | `string`           | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
+| `batchPostingLimit`        | `int`                    | `integer`          |              |              |
+| `queueLimit`               | `int`                    | `integer`          |              |              |
+| `period`                   | `TimeSpan`               | `string`           | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
+| `textFormatter`            | `ITextFormatter`         | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `httpClient`               | `IHttpClient`            | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 
 ## Durable file size rolled Grafana Loki sink
 
