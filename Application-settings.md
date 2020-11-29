@@ -8,7 +8,7 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | -------------------------- | ------------------------ | -------------------| ------------ | ------------ |
 | `uri`                      | `string`                 | `string`           |              |              |
 | `labels`                   | `IEnumerable<LokiLabel>` | `array of objects` |              |              |
-| `filtrationMode`           | `LokiLabelFiltrationMode`| `string          ` | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_)              | "Include"             |
+| `filtrationMode`           | `LokiLabelFiltrationMode`| `string          ` | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_)              | `"Include"`             |
 | `filtrationLabels`         | `IEnumerable<string>`    | `array of strings` |              |              |
 | `credentials`              | `LokiCredentials`        | `object`           |              |              |
 | `outputTemplate`           | `string`                 | `string`           |              |              |
