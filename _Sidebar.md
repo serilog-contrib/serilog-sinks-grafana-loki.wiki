@@ -12,7 +12,7 @@
 - [[Comparison with another Loki sinks]]
 
 ## Breaking changes
-- [[Breaking changes]
+- [[Breaking changes]]
 
 ## Diagnostics
 - [[Common problems]]
