@@ -11,5 +11,8 @@
 ## Features
 - [[Comparison with another Loki sinks]]
 
+## Breaking changes
+- [[Breaking changes]
+
 ## Diagnostics
 - [[Common problems]]
