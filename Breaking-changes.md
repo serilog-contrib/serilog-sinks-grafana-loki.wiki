@@ -1,3 +1,41 @@
+## [v6](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v6.0.0)
+* Deprecated dependency `Serilog.Sinks.Http`
+* Replaced `IHttpClient` with `ILokiHttpClient`
+Migration guide: 
+You will have to migrate your code if you've implemented your own version of `ILokiHttpClient`. The signature of method `ILokiHttpClient.PostAsync` (before upgrade `IHttpClient.PostAsync` has changed from Task<HttpResponseMessage> PostAsync(string, HttpContent) to Task<HttpResponseMessage> PostAsync(string, Stream).
+
+Before upgrade:
+```csharp
+public class CustomLokiHttpClient : IHttpClient
+{
+  // Code removed for brevity...
+
+  public async Task<HttpResponseMessage> PostAsync(string requestUri, HttpContent content)
+  {
+    // Here you probably have some code updating the content,
+    // and then you send the request
+    return await httpClient.PostAsync(requestUri, content)
+  }
+}
+```
+
+After update:
+```csharp
+public class CustomLokiHttpClient : ILokiHttpClient
+{
+  // Code removed for brevity...
+
+  public async Task<HttpResponseMessage> PostAsync(string requestUri, Stream contentStream)
+  {
+      using var content = new StreamContent(contentStream);
+
+      // Here you probably have some code updating the content,
+      // and then you send the request
+      return await httpClient.PostAsync(requestUri, content)
+  }
+}
+```
+
 ## [v5](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v5.0.0)
 * Removed `DurableGrafanaLokiUsingTimeRolledBuffers` and `DurableGrafanaLokiUsingFileSizeRolledBuffers`
 
