@@ -8,6 +8,7 @@
 
 ## Features
 - [[Comparison with another Loki sinks]]
+- [[Visualizing log level in Grafana]]
 
 ## Breaking changes
 - [[Breaking changes]]
