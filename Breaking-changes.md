@@ -1,3 +1,24 @@
+## [v7](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v7.0.0)
+* Now `level` label is not created by default
+
+To keep previous behavior set `createLevelLabel` to `true` at sink configuration
+
+```csharp
+ .WriteTo.GrafanaLoki(
+                    "http://localhost:3100",
+                    createLevelLabel: true)
+```
+
+```json
+      {
+        "Name": "GrafanaLoki",
+        "Args": {
+          "uri": "http://localhost:3100",
+          "createLevelLabel": true
+        }
+      }
+```
+
 ## [v6](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v6.0.0)
 * Deprecated dependency `Serilog.Sinks.Http`
 * Replaced `IHttpClient` with `ILokiHttpClient`
