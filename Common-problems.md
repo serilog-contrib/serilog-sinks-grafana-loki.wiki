@@ -31,3 +31,14 @@ Log.CloseAndFlush();
 ```
 
 Read [Lifecycle of Loggers](https://github.com/serilog/serilog/wiki/Lifecycle-of-Loggers) on Serilog wiki for more information.
+
+### Sink stopped worked after error or some log events were missed?
+This could happens due to log rejection from Loki side or network troubles. 
+
+In case of unsuccessful delivery, which could be caused by Loki rejection or exception in the sink, we are using ExponentialBackoffConnectionSchedule for retries.
+
+So the next situations are possible:
+* Logs rejection by Loki. This could be caused by Loki misconfiguration (for example, the allowed length of label is less then sent). The batch of rejected entries will be dropped. Next batch will be delivered after [next interval](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/blob/master/src/Serilog.Sinks.Grafana.Loki/Infrastructure/ExponentialBackoffConnectionSchedule.cs#L36-L60). [Loki configuration guide](https://grafana.com/docs/loki/latest/configuration/) could be useful in this situation.
+* Exception raised in the sink. In this case, waiting batch will be kept and retried after an interval. Now we don't provide an unique logic for different exceptions, but this behavior could be changed in the future. This behavior will be useful when you are facing some infrastructure issues and Loki is unavailable.
+
+For both cases [SelfLog](https://github.com/serilog/serilog/wiki/Debugging-and-Diagnostics#selflog) function will be very useful to determine the source of a problem
