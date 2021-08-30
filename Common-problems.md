@@ -32,7 +32,7 @@ Log.CloseAndFlush();
 
 Read [Lifecycle of Loggers](https://github.com/serilog/serilog/wiki/Lifecycle-of-Loggers) on Serilog wiki for more information.
 
-### Sink stopped worked after error or some log events were missed?
+### Sink stopped working after error or some log events were missed?
 This could happens due to log rejection from Loki side or network troubles. 
 
 In case of unsuccessful delivery, which could be caused by Loki rejection or exception in the sink, we are using ExponentialBackoffConnectionSchedule for retries.
