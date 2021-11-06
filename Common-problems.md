@@ -42,3 +42,6 @@ So the next situations are possible:
 * Exception raised in the sink. In this case, waiting batch will be kept and retried after an interval. Now we don't provide an unique logic for different exceptions, but this behavior could be changed in the future. This behavior will be useful when you are facing some infrastructure issues and Loki is unavailable.
 
 For both cases [SelfLog](https://github.com/serilog/serilog/wiki/Debugging-and-Diagnostics#selflog) function will be very useful to determine the source of a problem
+
+### High cardinality problems
+Please check that you follow [label best practices](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/#best-practices). Also a Configuration pages from documentation could be useful
