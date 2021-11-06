@@ -9,7 +9,7 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | `uri`                      | `string`                 | `string`           |              |              |
 | `labels`                   | `IEnumerable<LokiLabel>` | `array of objects` |              |              |
 | `filtrationMode`           | `LokiLabelFiltrationMode`| `string          ` | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_)              | `"Include"`             |
-| `filtrationLabels`         | `IEnumerable<string>`    | `array of strings` |              |              |
+| `filtrationLabels`         | `IEnumerable<string>`    | `array of strings` | Should not be empty array   |              |
 | `credentials`              | `LokiCredentials`        | `object`           |              |              |
 | `outputTemplate`           | `string`                 | `string`           |              |              |
 | `restrictedToMinimumLevel` | `LogEventLevel`          | `string`           | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
@@ -18,4 +18,5 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | `period`                   | `TimeSpan`               | `string`           | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
 | `textFormatter`            | `ITextFormatter`         | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 | `httpClient`               | `ILokiHttpClient`            | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `createLevelLabel`               | `bool`            | `boolean`           |  |  |
+| `createLevelLabel`         | `bool`            | `boolean`           |  |  |
+| `useInternalTimestamp`     | `bool`            | `boolean`           |  |  |
