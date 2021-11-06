@@ -36,7 +36,7 @@ Here is an example of configuration used in one of microservices. The entire sys
           ],
           "filtrationMode": "Include",
           "filtrationLabels": [
-            "PodUID"
+            "X-Trace-Id"
           ],
           "outputTemplate": "{Timestamp:dd-MM-yyyy HH:mm:ss} [{Level:u3}] [{ThreadId}] {Message}{NewLine}{Exception}",
           "textFormatter": "Serilog.Sinks.Grafana.Loki.LokiJsonTextFormatter, Serilog.Sinks.Grafana.Loki"
