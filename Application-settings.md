@@ -20,3 +20,19 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | `httpClient`               | `ILokiHttpClient`            | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 | `createLevelLabel`         | `bool`            | `boolean`           |  |  |
 | `useInternalTimestamp`     | `bool`            | `boolean`           |  |  |
+
+## Parameters description
+* `uri` - the root URI of Loki
+* `labels` - the global log event labels, which will be user for enriching all requests
+* `filtrationMode` - the mode for labels filtration (Include/Exclude)
+* `filtrationLabels` - the list of label keys used for filtration
+* `credentials` - credentials, which will be used for basic auth
+* `outputTemplate` - a message template describing the format used to write to the sink. Default value is `[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}`
+* `restrictedToMinimumLevel` - the minimum level for events passed through the sink
+* `batchPostingLimit` - the maximum number of events to post in a single batch. Default value is 1000
+* `queueLimit` - the maximum number of events stored in the queue in memory, waiting to be posted over the network. Default value is infinitely
+* `period` - the time to wait between checking for event batches. Default value is 2 seconds
+* `textFormatter` - the formatter rendering individual log events into text, for example JSON
+* `httpClient` - the customizable HttpClient
+* `createLevelLabel` - should level label be created. Default value is false. **The level label always won't be created while using _ILabelAwareTextFormatter_**
+* `useInternalTimestamp` - should use internal sink timestamp instead of application one to use as log timestamp
