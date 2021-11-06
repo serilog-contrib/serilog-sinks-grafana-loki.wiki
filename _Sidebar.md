@@ -1,10 +1,10 @@
 ## [[Home]]
 
-## Sink types
-- [[Grafana Loki sink]]
-
 ## Configuration
 - [[Application settings]]
+- [[Labels filtration]]
+- [[Using LokiJsonTextFormatter and Grafana Loki json parser]]
+- [[Enterprise application configuration example]]
 
 ## Features
 - [[Comparison with another Loki sinks]]
