@@ -51,7 +51,6 @@ For example, we have a standard web application with a next configuration:
             "app"
           ],
           "outputTemplate": "{Timestamp:dd-MM-yyyy HH:mm:ss} [{Level:u3}] [{ThreadId}] {Message}{NewLine}{Exception}",
-          "createLevelLabel": true,
           "useInternalTimestamp": true
         }
       }
