@@ -1,3 +1,10 @@
+## [v8](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v8.0.0)
+* `LokiJsonTextFormatter` is used as a default text formatter. Removed property `outputTemplate`
+* Removed interface `ILabelAwareTextFormatter`
+* Redesigned approach of mapping properties to labels: removed `filtrationMode` and `filtrationLabels`, added `propertiesAsLabels`
+* Redesigned behavior of log level data (`level` label): removed `createLevelLabel`
+* Added `IReservedPropertyRenamingStrategy` and `reservedPropertyRenamingStrategy` configuration property
+
 ## [v7](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v7.0.0)
 * Now `level` label is not created by default
 
