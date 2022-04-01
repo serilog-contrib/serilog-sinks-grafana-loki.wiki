@@ -6,7 +6,7 @@
 * Redesigned behavior of log level data (`level` label): removed `createLevelLabel`
 * Added `IReservedPropertyRenamingStrategy` and `reservedPropertyRenamingStrategy` configuration property
 
-More detailed description and reasons behind this changes are discussed [here](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/discussions/99)
+More detailed description and reasons behind this changes are described [here](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/discussions/99)
 
 ## [v7](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v7.0.0)
 * Now `level` label is not created by default
