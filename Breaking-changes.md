@@ -2,6 +2,7 @@
 * `LokiJsonTextFormatter` is used as a default text formatter. Removed property `outputTemplate`
 * Removed interface `ILabelAwareTextFormatter`
 * Redesigned approach of mapping properties to labels: removed `filtrationMode` and `filtrationLabels`, added `propertiesAsLabels`
+* Properties, mapped to the labels won't be passed to the text formatter
 * Redesigned behavior of log level data (`level` label): removed `createLevelLabel`
 * Added `IReservedPropertyRenamingStrategy` and `reservedPropertyRenamingStrategy` configuration property
 
