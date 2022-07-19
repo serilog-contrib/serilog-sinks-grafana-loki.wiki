@@ -8,31 +8,27 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | -------------------------- | ------------------------ | -------------------| ------------ | ------------ |
 | `uri`                      | `string`                 | `string`           |              |              |
 | `labels`                   | `IEnumerable<LokiLabel>` | `array of objects` |              |              |
-| `filtrationMode`           | `LokiLabelFiltrationMode`| `string          ` | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_)              | `"Include"`             |
-| `filtrationLabels`         | `IEnumerable<string>`    | `array of strings` | Should not be empty array   |              |
+| `propertiesAsLabels`       | `IEnumerable<string>`    | `array of strings` |              |              |
 | `credentials`              | `LokiCredentials`        | `object`           |              |              |
-| `outputTemplate`           | `string`                 | `string`           |              |              |
 | `restrictedToMinimumLevel` | `LogEventLevel`          | `string`           | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
 | `batchPostingLimit`        | `int`                    | `integer`          |              |              |
 | `queueLimit`               | `int`                    | `integer`          |              |              |
 | `period`                   | `TimeSpan`               | `string`           | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
 | `textFormatter`            | `ITextFormatter`         | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 | `httpClient`               | `ILokiHttpClient`            | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `createLevelLabel`         | `bool`            | `boolean`           |  |  |
+| `reservedPropertyRenamingStrategy` | `IReservedPropertyRenamingStrategy` | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 | `useInternalTimestamp`     | `bool`            | `boolean`           |  |  |
 
 ## Parameters description
 * `uri` - the root URI of Loki
 * `labels` - the global log event labels, which will be user for enriching all requests
-* `filtrationMode` - the mode for labels filtration (Include/Exclude)
-* `filtrationLabels` - the list of label keys used for filtration
+* `propertiesAsLabels` - the list of properties, which should be mapped to Loki labels. The rest will be passed as a part of payload and could be used, using Loki's `| json` parser
 * `credentials` - credentials, which will be used for basic auth
-* `outputTemplate` - a message template describing the format used to write to the sink. Default value is `[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}`
 * `restrictedToMinimumLevel` - the minimum level for events passed through the sink
 * `batchPostingLimit` - the maximum number of events to post in a single batch. Default value is 1000
 * `queueLimit` - the maximum number of events stored in the queue in memory, waiting to be posted over the network. Default value is infinitely
 * `period` - the time to wait between checking for event batches. Default value is 2 seconds
-* `textFormatter` - the formatter rendering individual log events into text, for example JSON
+* `textFormatter` - the formatter rendering individual log events into text, for example JSON formater
 * `httpClient` - the customizable HttpClient
-* `createLevelLabel` - should level label be created. Default value is false. **The level label always won't be created while using _ILabelAwareTextFormatter_**
+* `reservedPropertyRenamingStrategy` - the strategy, used for property renaming in cases of collisions
 * `useInternalTimestamp` - should use internal sink timestamp instead of application one to use as log timestamp
