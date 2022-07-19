@@ -2,7 +2,7 @@
 
 ## Configuration
 - [[Application settings]]
-- [[Labels filtration]]
+- [[Mapping properties to labels]]
 - [[Using LokiJsonTextFormatter and Grafana Loki json parser]]
 - [[Enterprise application configuration example]]
 
