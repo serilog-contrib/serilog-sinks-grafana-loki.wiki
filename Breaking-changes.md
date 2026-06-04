@@ -1,4 +1,4 @@
-## [v8](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v8.0.0-beta.0)
+## [v8](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v8.0.0)
 * `LokiJsonTextFormatter` is used as a default text formatter. Removed property `outputTemplate`
 * Removed interface `ILabelAwareTextFormatter`
 * Redesigned approach of mapping properties to labels: removed `filtrationMode` and `filtrationLabels`, added `propertiesAsLabels`
