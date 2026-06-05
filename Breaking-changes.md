@@ -1,4 +1,39 @@
-## [v8](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v8.0.0)
+## [v9](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v9.0.0)
+
+v9 is a ground-up rewrite of the sink in **F#**, with a public API that stays idiomatic from C#. See [[Upgrading from v8 to v9]] for a step-by-step guide.
+
+### Platform
+* Targets `net8.0`, `net9.0`, `net10.0`. Dropped `netstandard2.0`, `net5.0`, `net6.0`, `net7.0` (all EOL)
+* Requires **Serilog 4.3.1+** (uses Serilog's native batching)
+* `FSharp.Core` is now a transitive dependency
+
+### Configuration / `appsettings.json`
+* `credentials` (object) → `credentialsLogin` + `credentialsPassword`
+* `batchPostingLimit` → `batchSizeLimit`
+* The `level` label is now controlled by `handleLogLevelAsLabel` (default `true`); in v8 the label was added automatically and could not be turned off
+* Removed `reservedPropertyRenamingStrategy` (and `IReservedPropertyRenamingStrategy`)
+* Removed `useInternalTimestamp`
+* Removed `leavePropertiesIntact`
+* `period` default changed from `2s` to `1s`, and it is now a `string` (`"hh:mm:ss"`)
+* `queueLimit` is now **bounded by default (50 000)** instead of unbounded
+
+### Behaviour
+* `Fatal` is now rendered as `fatal` (was `critical`) — update dashboards/alerts
+* Properties promoted via `propertiesAsLabels` are now **kept in the log body** as well
+* Reserved body keys (`Message`, `MessageTemplate`, `Exception`, `TraceId`, `SpanId`) are collision-prefixed with `_`
+* Delivery uses Serilog native batching: failed batches are retried with exponential backoff up to `retryTimeLimit` (default 10 min), then dropped; emission is fully async (no dispose deadlock)
+* The `uri` is validated at logger-configuration time (throws `ArgumentException`)
+
+### HTTP client
+* Removed `ILokiHttpClient` / `BaseLokiHttpClient` / `LokiHttpClient` / `LokiGzipHttpClient`
+* Inject a standard `HttpClient` (`httpClient`) or `HttpMessageHandler` (`httpMessageHandler`) instead; gzip is now a `DelegatingHandler` — see [[Custom HttpClient]]
+
+### New features
+* Multi-tenancy via `tenant` (`X-Scope-OrgID`) — see [[Authentication and multi-tenancy]]
+* `TraceId` / `SpanId` enrichment via `enrichTraceId` / `enrichSpanId` — see [[Trace and span enrichment]]
+* Pluggable exception serialization via `ILokiExceptionFormatter` — see [[Custom exception formatting]]
+
+## [v8](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v8.0.0)
 * `LokiJsonTextFormatter` is used as a default text formatter. Removed property `outputTemplate`
 * Removed interface `ILabelAwareTextFormatter`
 * Redesigned approach of mapping properties to labels: removed `filtrationMode` and `filtrationLabels`, added `propertiesAsLabels`
@@ -8,7 +43,7 @@
 
 More detailed description and reasons behind this changes are described [here](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/discussions/99)
 
-## [v7](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v7.0.0)
+## [v7](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v7.0.0)
 * Now `level` label is not created by default
 
 To keep previous behavior set `createLevelLabel` to `true` at sink configuration
@@ -29,7 +64,7 @@ To keep previous behavior set `createLevelLabel` to `true` at sink configuration
       }
 ```
 
-## [v6](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v6.0.0)
+## [v6](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v6.0.0)
 * Deprecated dependency `Serilog.Sinks.Http`
 * Replaced `IHttpClient` with `ILokiHttpClient`
 Migration guide: 
@@ -67,8 +102,10 @@ public class CustomLokiHttpClient : ILokiHttpClient
 }
 ```
 
-## [v5](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v5.0.0)
+> **Note (v9):** the entire `ILokiHttpClient` hierarchy was removed in v9. Custom clients are now plain `HttpClient` / `DelegatingHandler` — see [[Custom HttpClient]].
+
+## [v5](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v5.0.0)
 * Removed `DurableGrafanaLokiUsingTimeRolledBuffers` and `DurableGrafanaLokiUsingFileSizeRolledBuffers`
 
-## [v4](https://github.com/mishamyte/serilog-sinks-grafana-loki/releases/tag/v4.0.0)
+## [v4](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v4.0.0)
 * Replaced `excludedLabels` with `filtrationMode` and `filtrationLabels`

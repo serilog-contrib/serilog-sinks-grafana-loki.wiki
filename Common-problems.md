@@ -35,13 +35,14 @@ Read [Lifecycle of Loggers](https://github.com/serilog/serilog/wiki/Lifecycle-of
 ### Sink stopped working after error or some log events were missed?
 This could happens due to log rejection from Loki side or network troubles. 
 
-In case of unsuccessful delivery, which could be caused by Loki rejection or exception in the sink, we are using ExponentialBackoffConnectionSchedule for retries.
+v9 delegates delivery to Serilog's native batching. On an unsuccessful POST — a Loki rejection or a transient network error — the batch is retried with exponential backoff up to `retryTimeLimit` (default 10 minutes), after which it is dropped so the pipeline can keep making progress.
 
-So the next situations are possible:
-* Logs rejection by Loki. This could be caused by Loki misconfiguration (for example, the allowed length of label is less then sent). The batch of rejected entries will be dropped. Next batch will be delivered after [next interval](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/blob/master/src/Serilog.Sinks.Grafana.Loki/Infrastructure/ExponentialBackoffConnectionSchedule.cs#L36-L60). [Loki configuration guide](https://grafana.com/docs/loki/latest/configuration/) could be useful in this situation.
-* Exception raised in the sink. In this case, waiting batch will be kept and retried after an interval. Now we don't provide an unique logic for different exceptions, but this behavior could be changed in the future. This behavior will be useful when you are facing some infrastructure issues and Loki is unavailable.
+A few situations are possible:
+* **Rejection by Loki** — for example a misconfiguration such as a label value exceeding Loki's allowed length, or out-of-order entries. The batch is retried until `retryTimeLimit`, then dropped. The [Loki configuration guide](https://grafana.com/docs/loki/latest/configuration/) can help here.
+* **Transient failure / Loki unavailable** — the batch is retried with backoff and delivered once Loki recovers, provided that happens within `retryTimeLimit`.
+* **Queue overflow** — events wait in a bounded in-memory queue (`queueLimit`, default 50 000). If it fills faster than batches drain (for example during a long outage), the newest events are dropped to cap memory use.
 
-For both cases [SelfLog](https://github.com/serilog/serilog/wiki/Debugging-and-Diagnostics#selflog) function will be very useful to determine the source of a problem
+In every case [SelfLog](https://github.com/serilog/serilog/wiki/Debugging-and-Diagnostics#selflog) is the best way to find the source of the problem — it reports the HTTP status code and response body returned by Loki.
 
 ### High cardinality problems
 Please check that you follow [label best practices](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/#best-practices). Also a Configuration pages from documentation could be useful

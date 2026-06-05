@@ -4,13 +4,17 @@
 - [[Application settings]]
 - [[Mapping properties to labels]]
 - [[Using LokiJsonTextFormatter and Grafana Loki json parser]]
+- [[Authentication and multi-tenancy]]
+- [[Custom HttpClient]]
+- [[Trace and span enrichment]]
+- [[Custom exception formatting]]
 - [[Enterprise application configuration example]]
 
 ## Features
-- [[Comparison with another Loki sinks]]
 - [[Visualizing log level in Grafana]]
 
-## Breaking changes
+## Upgrading
+- [[Upgrading from v8 to v9]]
 - [[Breaking changes]]
 
 ## Diagnostics

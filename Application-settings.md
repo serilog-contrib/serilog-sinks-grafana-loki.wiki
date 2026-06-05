@@ -1,34 +1,71 @@
-The process of releasing software often starts with deployment to a staging environment, and after quality is assured the software is promoted to production. To minimize the risk of introducing new bugs one would like to promote the same binary, but with changes to the configuration. This means that configuration cannot be defined at compile-time, it must be applied at run-time. This is where the story of application settings begin.
+The sink integrates with [Serilog.Settings.Configuration](https://github.com/serilog/serilog-settings-configuration), so it can be configured from `appsettings.json` (or any other `Microsoft.Extensions.Configuration` provider) instead of in code. Because JSON has a limited type system, a few parameters are expressed differently than their CLR types — those are called out in the table below.
 
-The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](https://www.nuget.org/packages/Microsoft.Extensions.Configuration/) meant that other libraries, like Serilog, had a solid foundation to build their own configuration upon. This sink, in combination with [Serilog.Settings.Configuration](https://github.com/serilog/serilog-settings-configuration), supports application configuration by using [Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json/) or any other provider. The limited type system in JSON however forces us to write some of the configuration parameters in a slightly different way. The following chapters will list all configurable parameters and highlights those that in JSON have a different format than those defined in code.
+## Parameters
 
-## Grafana Loki sink
+| Parameter | CLR type | JSON type | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `uri` | `string` | string | — (required) | Absolute `http`/`https` URI; validated at startup |
+| `labels` | `LokiLabel[]` | array of objects | `[]` | Each object is `{ "key": "...", "value": "..." }` |
+| `propertiesAsLabels` | `string[]` | array of strings | `[]` | Property names promoted to stream labels |
+| `handleLogLevelAsLabel` | `bool` | boolean | `true` | Adds the `level` label — see [[Visualizing log level in Grafana]] |
+| `credentialsLogin` | `string` | string | `null` | Basic-auth user; pair with `credentialsPassword` |
+| `credentialsPassword` | `string` | string | `null` | Basic-auth password |
+| `tenant` | `string` | string | `null` | Sets the `X-Scope-OrgID` header — see [[Authentication and multi-tenancy]] |
+| `enrichTraceId` | `bool` | boolean | `false` | See [[Trace and span enrichment]] |
+| `enrichSpanId` | `bool` | boolean | `false` | See [[Trace and span enrichment]] |
+| `batchSizeLimit` | `int` | integer | `1000` | Max events per HTTP POST |
+| `queueLimit` | `int` | integer | `50000` | Bounded in-memory queue; newest events dropped when full |
+| `period` | `string` | string | `"00:00:01"` | Flush interval, format `hh:mm:ss` (see notes) |
+| `eagerlyEmitFirstEvent` | `bool` | boolean | `true` | Flush immediately on the first event |
+| `retryTimeLimit` | `string` | string | `"00:10:00"` | Stop retrying a failed batch after this, format `hh:mm:ss` (see notes) |
+| `restrictedToMinimumLevel` | `LogEventLevel` | string | `Verbose` | e.g. `"Information"` (see [Enum.Parse](https://learn.microsoft.com/dotnet/api/system.enum.parse)) |
+| `textFormatter` | `ITextFormatter` | string | `LokiJsonTextFormatter` | Type name `"My.Namespace.MyType, MyAssembly"` (see notes) |
+| `exceptionFormatter` | `ILokiExceptionFormatter` | string | `LokiExceptionFormatter` | Type name `"My.Namespace.MyType, MyAssembly"` (see [[Custom exception formatting]]) |
+| `httpClient` | `HttpClient` | — | `null` | Code-only; not configurable from JSON |
+| `httpMessageHandler` | `HttpMessageHandler` | — | `null` | Code-only; not configurable from JSON |
 
-| Parameter name             | CLR type                | JSON type          | JSON remarks | JSON example |
-| -------------------------- | ------------------------ | -------------------| ------------ | ------------ |
-| `uri`                      | `string`                 | `string`           |              |              |
-| `labels`                   | `IEnumerable<LokiLabel>` | `array of objects` |              |              |
-| `propertiesAsLabels`       | `IEnumerable<string>`    | `array of strings` |              |              |
-| `credentials`              | `LokiCredentials`        | `object`           |              |              |
-| `restrictedToMinimumLevel` | `LogEventLevel`          | `string`           | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
-| `batchPostingLimit`        | `int`                    | `integer`          |              |              |
-| `queueLimit`               | `int`                    | `integer`          |              |              |
-| `period`                   | `TimeSpan`               | `string`           | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
-| `textFormatter`            | `ITextFormatter`         | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `httpClient`               | `ILokiHttpClient`            | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `reservedPropertyRenamingStrategy` | `IReservedPropertyRenamingStrategy` | `string`           | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `useInternalTimestamp`     | `bool`            | `boolean`           |  |  |
+## Notes
 
-## Parameters description
-* `uri` - the root URI of Loki
-* `labels` - the global log event labels, which will be user for enriching all requests
-* `propertiesAsLabels` - the list of properties, which should be mapped to Loki labels. The rest will be passed as a part of payload and could be used, using Loki's `| json` parser
-* `credentials` - credentials, which will be used for basic auth
-* `restrictedToMinimumLevel` - the minimum level for events passed through the sink
-* `batchPostingLimit` - the maximum number of events to post in a single batch. Default value is 1000
-* `queueLimit` - the maximum number of events stored in the queue in memory, waiting to be posted over the network. Default value is infinitely
-* `period` - the time to wait between checking for event batches. Default value is 2 seconds
-* `textFormatter` - the formatter rendering individual log events into text, for example JSON formater
-* `httpClient` - the customizable HttpClient
-* `reservedPropertyRenamingStrategy` - the strategy, used for property renaming in cases of collisions
-* `useInternalTimestamp` - should use internal sink timestamp instead of application one to use as log timestamp
+- **`period` / `retryTimeLimit` are strings**, not `TimeSpan` — format `hh:mm:ss`, e.g. `"00:00:05"`. This keeps a single call signature that binds cleanly from JSON. Omit them to use the defaults.
+- **`textFormatter` / `exceptionFormatter`** are bound by assembly-qualified type name and require a public **parameterless constructor** (`LokiJsonTextFormatter` and `LokiExceptionFormatter` both have one).
+- **`httpClient` / `httpMessageHandler`** are runtime objects and can only be supplied in code (for example via `IHttpClientFactory`). See [[Custom HttpClient]].
+
+## Full example
+
+```json
+{
+  "Serilog": {
+    "Using": [
+      "Serilog.Sinks.Grafana.Loki"
+    ],
+    "MinimumLevel": {
+      "Default": "Debug"
+    },
+    "WriteTo": [
+      {
+        "Name": "GrafanaLoki",
+        "Args": {
+          "uri": "http://localhost:3100",
+          "labels": [
+            {
+              "key": "app",
+              "value": "web_app"
+            }
+          ],
+          "propertiesAsLabels": [
+            "app"
+          ],
+          "tenant": "my-tenant",
+          "enrichTraceId": true,
+          "batchSizeLimit": 500,
+          "period": "00:00:02"
+        }
+      }
+    ]
+  }
+}
+```
+
+## Migrating from v8
+
+Several argument names changed in v9 (for example `credentials` → `credentialsLogin`/`credentialsPassword`, `batchPostingLimit` → `batchSizeLimit`), and a few were removed. See [[Upgrading from v8 to v9]].

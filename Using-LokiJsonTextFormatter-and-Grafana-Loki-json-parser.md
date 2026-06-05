@@ -6,7 +6,9 @@ You need _Loki_ 2.0 or higher and _Serilog.Sinks.Grafana.Loki_ v5.1.2 or higher
 
 From [Loki 2.0](https://grafana.com/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/) you could extract labels from log lines at query time. This will help us to keep a [cardinality](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/#best-practices) low and query through the logs.
 
-From _Serilog.Sinks.Grafana.Loki_ v8.0.0 `LokiJsonTextFormatter` is used as a default formatter in the sink
+From _Serilog.Sinks.Grafana.Loki_ v8.0.0 `LokiJsonTextFormatter` is used as a default formatter in the sink.
+
+> **V9 notes:** each JSON line contains `Message`, `MessageTemplate`, every event property, an optional `Exception` object (see [[Custom exception formatting]]) and — when enabled — `TraceId` / `SpanId` (see [[Trace and span enrichment]]). Property names that collide with these reserved keys are prefixed with `_` (e.g. a property named `Message` is emitted as `_Message`).
 
 ## How it works?
 
