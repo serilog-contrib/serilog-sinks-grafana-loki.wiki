@@ -7,11 +7,12 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
 | `uri` | `string` | string | — (required) | Absolute `http`/`https` URI; validated at startup |
 | `labels` | `LokiLabel[]` | array of objects | `[]` | Each object is `{ "key": "...", "value": "..." }` |
 | `propertiesAsLabels` | `string[]` | array of strings | `[]` | Property names promoted to stream labels |
+| `propertiesAsStructuredMetadata` | `string[]` | array of strings | `[]` | Property names attached as per-line structured metadata — see [[Structured metadata]] |
 | `handleLogLevelAsLabel` | `bool` | boolean | `true` | Adds the `level` label — see [[Visualizing log level in Grafana]] |
 | `credentials` | `LokiCredentials` | object | `null` | Basic-auth credentials, e.g. `{ "login": "...", "password": "..." }` |
 | `tenant` | `string` | string | `null` | Sets the `X-Scope-OrgID` header — see [[Authentication and multi-tenancy]] |
-| `enrichTraceId` | `bool` | boolean | `false` | See [[Trace and span enrichment]] |
-| `enrichSpanId` | `bool` | boolean | `false` | See [[Trace and span enrichment]] |
+| `traceIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` — see [[Trace and span enrichment]] |
+| `spanIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` — see [[Trace and span enrichment]] |
 | `batchSizeLimit` | `int` | integer | `1000` | Max events per HTTP POST |
 | `queueLimit` | `int` | integer | `50000` | Bounded in-memory queue; newest events dropped when full |
 | `period` | `TimeSpan?` | string | `1 s` | Flush interval; JSON value is an `"hh:mm:ss"` string (see notes) |
@@ -55,7 +56,8 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
             "app"
           ],
           "tenant": "my-tenant",
-          "enrichTraceId": true,
+          "propertiesAsStructuredMetadata": [ "RequestId" ],
+          "traceIdMode": "StructuredMetadata",
           "batchSizeLimit": 500,
           "period": "00:00:02"
         }

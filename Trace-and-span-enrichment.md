@@ -1,26 +1,36 @@
-Serilog 4.x exposes `LogEvent.TraceId` and `LogEvent.SpanId`, populated from the ambient `System.Diagnostics.Activity`. When enabled, the sink writes them as top-level fields in the JSON log body.
+Serilog 4.x exposes `LogEvent.TraceId` and `LogEvent.SpanId`, populated from the ambient `System.Diagnostics.Activity`. The sink can write each of them into the JSON log body **or** as Loki [[Structured metadata]] — or leave it out entirely.
 
-## Enabling
+## Choosing a destination
+
+`traceIdMode` and `spanIdMode` each take a `LokiFieldDestination`:
+
+| Value | Effect |
+| --- | --- |
+| `None` (default) | The value is not written. |
+| `Body` | Written as a top-level `TraceId` / `SpanId` field in the JSON log body. |
+| `StructuredMetadata` | Attached as per-line [[Structured metadata]] — **recommended** for trace IDs (filterable without a parser, no cardinality cost). Requires Loki 3.0+. |
 
 ```csharp
 .WriteTo.GrafanaLoki(
     "http://localhost:3100",
-    enrichTraceId: true,
-    enrichSpanId: true)
+    traceIdMode: LokiFieldDestination.StructuredMetadata,
+    spanIdMode: LokiFieldDestination.StructuredMetadata)
 ```
+
+From `appsettings.json` the mode binds from its name:
 
 ```json
 {
   "Name": "GrafanaLoki",
   "Args": {
     "uri": "http://localhost:3100",
-    "enrichTraceId": true,
-    "enrichSpanId": true
+    "traceIdMode": "StructuredMetadata",
+    "spanIdMode": "StructuredMetadata"
   }
 }
 ```
 
-Both default to `false`.
+Both default to `None`.
 
 ## Where the values come from
 
@@ -30,7 +40,7 @@ Outside those integrations, an `Activity` must be active — started by ASP.NET 
 
 ## Output
 
-The values are written as lowercase hex strings:
+The values are lowercase hex strings. In `Body` mode they are fields on the JSON line:
 
 ```json
 {
@@ -41,4 +51,4 @@ The values are written as lowercase hex strings:
 }
 ```
 
-Because they live in the JSON body, you can surface them at query time with `| json` (see [[Using LokiJsonTextFormatter and Grafana Loki json parser]]) and wire them to a tracing backend such as Tempo using Grafana derived fields.
+In `Body` mode you surface them at query time with `| json` (see [[Using LokiJsonTextFormatter and Grafana Loki json parser]]). In `StructuredMetadata` mode they are filterable directly (`{…} | TraceId="…"`) and appear as fields in Grafana Explore — see [[Structured metadata]]. Either way they can be wired to a tracing backend such as Tempo using Grafana derived fields.

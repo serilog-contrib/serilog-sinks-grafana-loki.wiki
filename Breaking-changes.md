@@ -29,7 +29,8 @@ v9 is a ground-up rewrite of the sink in **F#**, with a public API that stays id
 
 ### New features
 * Multi-tenancy via `tenant` (`X-Scope-OrgID`) — see [[Authentication and multi-tenancy]]
-* `TraceId` / `SpanId` enrichment via `enrichTraceId` / `enrichSpanId` — see [[Trace and span enrichment]]
+* `TraceId` / `SpanId` correlation via `traceIdMode` / `spanIdMode` (to the body or structured metadata) — see [[Trace and span enrichment]]
+* Structured metadata: per-line, non-indexed key/value pairs via `propertiesAsStructuredMetadata` — see [[Structured metadata]]
 * Pluggable exception serialization via `ILokiExceptionFormatter` — see [[Custom exception formatting]]
 
 ## [v8](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v8.0.0)

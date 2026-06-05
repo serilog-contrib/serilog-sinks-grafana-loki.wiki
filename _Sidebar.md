@@ -3,6 +3,7 @@
 ## Configuration
 - [[Application settings]]
 - [[Mapping properties to labels]]
+- [[Structured metadata]]
 - [[Using LokiJsonTextFormatter and Grafana Loki json parser]]
 - [[Authentication and multi-tenancy]]
 - [[Custom HttpClient]]

@@ -22,3 +22,7 @@ We have changed this behavior in v4. It brought us a `filtrationMode` and `filtr
 From v8 we propose you a clear way - you define only properties that should be mapped into a labels (or none if you don't need it). For this case use a new `propertiesAsLabels` configuration parameter. The rest of the properties are passed to the text formatter and included as part of the log entry body.
 
 > **V9 change:** a property promoted via `propertiesAsLabels` is now **also kept in the log body** (in v8 it was removed once promoted). So it is available both as a stream label and inside the JSON line for `| json` queries. Global labels still take priority over property-derived labels when keys collide, and a property whose key matches a global label or the `level` label is skipped.
+
+## High-cardinality properties: use structured metadata
+
+`propertiesAsLabels` is for **low-cardinality** values — every distinct label value creates a new stream, so promoting something like `RequestId` or `UserId` recreates the high-cardinality problem described above. For values you still want to filter on but that change on (almost) every event, use [[Structured metadata]] instead: it is queryable like a label but is **not** indexed, so it carries no cardinality cost.

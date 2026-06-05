@@ -24,7 +24,8 @@ Also: `period` default is now `1s` (was `2s`); `queueLimit` is now bounded at `5
 
 ## 4. Optionally adopt new features
 * Multi-tenancy: `tenant` → [[Authentication and multi-tenancy]]
-* Trace correlation: `enrichTraceId` / `enrichSpanId` → [[Trace and span enrichment]]
+* Trace correlation: `traceIdMode` / `spanIdMode` → [[Trace and span enrichment]]
+* Structured metadata: `propertiesAsStructuredMetadata` → [[Structured metadata]]
 * Custom exception output: `exceptionFormatter` → [[Custom exception formatting]]
 
 ## 5. Verify
