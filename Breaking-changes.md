@@ -8,7 +8,6 @@ v9 is a ground-up rewrite of the sink in **F#**, with a public API that stays id
 * `FSharp.Core` is now a transitive dependency
 
 ### Configuration / `appsettings.json`
-* `credentials` (object) → `credentialsLogin` + `credentialsPassword`
 * `batchPostingLimit` → `batchSizeLimit`
 * The `level` label is now controlled by `handleLogLevelAsLabel` (default `true`); in v8 the label was added automatically and could not be turned off
 * Removed `reservedPropertyRenamingStrategy` (and `IReservedPropertyRenamingStrategy`)

@@ -3,7 +3,7 @@ v9 removes the `ILokiHttpClient` hierarchy (`BaseLokiHttpClient`, `LokiHttpClien
 ## Two injection points
 
 ### `httpMessageHandler` — the sink owns the client
-Pass an `HttpMessageHandler` and the sink builds and owns the `HttpClient` around it. The sink still applies basic auth (`credentialsLogin` / `credentialsPassword`) and the `tenant` header.
+Pass an `HttpMessageHandler` and the sink builds and owns the `HttpClient` around it. The sink still applies basic auth (`credentials`) and the `tenant` header.
 
 ```csharp
 .WriteTo.GrafanaLoki(

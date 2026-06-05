@@ -3,8 +3,7 @@
 ```csharp
 .WriteTo.GrafanaLoki(
     "http://localhost:3100",
-    credentialsLogin: "user",
-    credentialsPassword: "pass")
+    credentials: new LokiCredentials { Login = "user", Password = "pass" })
 ```
 
 ```json
@@ -12,8 +11,7 @@
   "Name": "GrafanaLoki",
   "Args": {
     "uri": "http://localhost:3100",
-    "credentialsLogin": "user",
-    "credentialsPassword": "pass"
+    "credentials": { "login": "user", "password": "pass" }
   }
 }
 ```

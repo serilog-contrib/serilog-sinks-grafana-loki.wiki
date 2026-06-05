@@ -8,8 +8,7 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
 | `labels` | `LokiLabel[]` | array of objects | `[]` | Each object is `{ "key": "...", "value": "..." }` |
 | `propertiesAsLabels` | `string[]` | array of strings | `[]` | Property names promoted to stream labels |
 | `handleLogLevelAsLabel` | `bool` | boolean | `true` | Adds the `level` label — see [[Visualizing log level in Grafana]] |
-| `credentialsLogin` | `string` | string | `null` | Basic-auth user; pair with `credentialsPassword` |
-| `credentialsPassword` | `string` | string | `null` | Basic-auth password |
+| `credentials` | `LokiCredentials` | object | `null` | Basic-auth credentials, e.g. `{ "login": "...", "password": "..." }` |
 | `tenant` | `string` | string | `null` | Sets the `X-Scope-OrgID` header — see [[Authentication and multi-tenancy]] |
 | `enrichTraceId` | `bool` | boolean | `false` | See [[Trace and span enrichment]] |
 | `enrichSpanId` | `bool` | boolean | `false` | See [[Trace and span enrichment]] |
@@ -68,4 +67,4 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
 
 ## Migrating from v8
 
-Several argument names changed in v9 (for example `credentials` → `credentialsLogin`/`credentialsPassword`, `batchPostingLimit` → `batchSizeLimit`), and a few were removed. See [[Upgrading from v8 to v9]].
+Several argument names changed in v9 (for example `batchPostingLimit` → `batchSizeLimit`), and a few were removed. See [[Upgrading from v8 to v9]].

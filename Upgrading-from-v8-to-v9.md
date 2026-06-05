@@ -9,12 +9,11 @@ v9 is a major release. This page is the practical checklist; see [[Breaking chan
 
 | v8 | v9 |
 | --- | --- |
-| `credentials: { login, password }` | `credentialsLogin`, `credentialsPassword` |
 | `batchPostingLimit` | `batchSizeLimit` |
 | `reservedPropertyRenamingStrategy` | removed |
 | `useInternalTimestamp` | removed |
 
-Also: `period` default is now `1s` (was `2s`) and is a `string` (`"hh:mm:ss"`); `queueLimit` is now bounded at `50000` by default.
+Also: `period` default is now `1s` (was `2s`); `queueLimit` is now bounded at `50000` by default.
 
 ## 3. Update code
 * **Custom HTTP client:** replace any `ILokiHttpClient` / `LokiGzipHttpClient` implementation with a `DelegatingHandler` (or an injected `HttpClient`). See [[Custom HttpClient]].
