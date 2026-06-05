@@ -102,8 +102,6 @@ public class CustomLokiHttpClient : ILokiHttpClient
 }
 ```
 
-> **Note (v9):** the entire `ILokiHttpClient` hierarchy was removed in v9. Custom clients are now plain `HttpClient` / `DelegatingHandler` — see [[Custom HttpClient]].
-
 ## [v5](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v5.0.0)
 * Removed `DurableGrafanaLokiUsingTimeRolledBuffers` and `DurableGrafanaLokiUsingFileSizeRolledBuffers`
 
