@@ -15,9 +15,9 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
 | `enrichSpanId` | `bool` | boolean | `false` | See [[Trace and span enrichment]] |
 | `batchSizeLimit` | `int` | integer | `1000` | Max events per HTTP POST |
 | `queueLimit` | `int` | integer | `50000` | Bounded in-memory queue; newest events dropped when full |
-| `period` | `string` | string | `"00:00:01"` | Flush interval, format `hh:mm:ss` (see notes) |
+| `period` | `TimeSpan?` | string | `1 s` | Flush interval; JSON value is an `"hh:mm:ss"` string (see notes) |
 | `eagerlyEmitFirstEvent` | `bool` | boolean | `true` | Flush immediately on the first event |
-| `retryTimeLimit` | `string` | string | `"00:10:00"` | Stop retrying a failed batch after this, format `hh:mm:ss` (see notes) |
+| `retryTimeLimit` | `TimeSpan?` | string | `10 min` | Stop retrying a failed batch after this; JSON value is an `"hh:mm:ss"` string (see notes) |
 | `restrictedToMinimumLevel` | `LogEventLevel` | string | `Verbose` | e.g. `"Information"` (see [Enum.Parse](https://learn.microsoft.com/dotnet/api/system.enum.parse)) |
 | `textFormatter` | `ITextFormatter` | string | `LokiJsonTextFormatter` | Type name `"My.Namespace.MyType, MyAssembly"` (see notes) |
 | `exceptionFormatter` | `ILokiExceptionFormatter` | string | `LokiExceptionFormatter` | Type name `"My.Namespace.MyType, MyAssembly"` (see [[Custom exception formatting]]) |
@@ -26,7 +26,7 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
 
 ## Notes
 
-- **`period` / `retryTimeLimit` are strings**, not `TimeSpan` — format `hh:mm:ss`, e.g. `"00:00:05"`. This keeps a single call signature that binds cleanly from JSON. Omit them to use the defaults.
+- **`period` / `retryTimeLimit`** are `TimeSpan?` in code (e.g. `period: TimeSpan.FromSeconds(5)`); in JSON they are written as `"hh:mm:ss"` strings (e.g. `"00:00:05"`), which the settings binder converts to `TimeSpan`. Omit them to use the defaults.
 - **`textFormatter` / `exceptionFormatter`** are bound by assembly-qualified type name and require a public **parameterless constructor** (`LokiJsonTextFormatter` and `LokiExceptionFormatter` both have one).
 - **`httpClient` / `httpMessageHandler`** are runtime objects and can only be supplied in code (for example via `IHttpClientFactory`). See [[Custom HttpClient]].
 
