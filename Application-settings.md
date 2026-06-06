@@ -10,7 +10,7 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
 | `propertiesAsStructuredMetadata` | `string[]` | array of strings | `[]` | Property names attached as per-line structured metadata — see [[Structured metadata]] |
 | `handleLogLevelAsLabel` | `bool` | boolean | `true` | Adds the `level` label — see [[Visualizing log level in Grafana]] |
 | `credentials` | `LokiCredentials` | object | `null` | Basic-auth credentials, e.g. `{ "login": "...", "password": "..." }` |
-| `tenant` | `string` | string | `null` | Sets the `X-Scope-OrgID` header — see [[Authentication and multi-tenancy]] |
+| `tenant` | `string` | string | `null` | Sets the `X-Scope-OrgID` header; validated at startup — see [[Authentication and multi-tenancy]] |
 | `traceIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` — see [[Trace and span enrichment]] |
 | `spanIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` — see [[Trace and span enrichment]] |
 | `batchSizeLimit` | `int` | integer | `1000` | Max events per HTTP POST |
