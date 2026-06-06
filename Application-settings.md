@@ -1,18 +1,18 @@
-The sink integrates with [Serilog.Settings.Configuration](https://github.com/serilog/serilog-settings-configuration), so it can be configured from `appsettings.json` (or any other `Microsoft.Extensions.Configuration` provider) instead of in code. Because JSON has a limited type system, a few parameters are expressed differently than their CLR types — those are called out in the table below.
+The sink integrates with [Serilog.Settings.Configuration](https://github.com/serilog/serilog-settings-configuration), so it can be configured from `appsettings.json` (or any other `Microsoft.Extensions.Configuration` provider) instead of in code. Because JSON has a limited type system, a few parameters are expressed differently than their CLR types - those are called out in the table below.
 
 ## Parameters
 
 | Parameter | CLR type | JSON type | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `uri` | `string` | string | — (required) | Absolute `http`/`https` URI; validated at startup |
+| `uri` | `string` | string | - (required) | Absolute `http`/`https` URI; validated at startup |
 | `labels` | `LokiLabel[]` | array of objects | `[]` | Each object is `{ "key": "...", "value": "..." }` |
 | `propertiesAsLabels` | `string[]` | array of strings | `[]` | Property names promoted to stream labels |
-| `propertiesAsStructuredMetadata` | `string[]` | array of strings | `[]` | Property names attached as per-line structured metadata — see [[Structured metadata]] |
-| `handleLogLevelAsLabel` | `bool` | boolean | `true` | Adds the `level` label — see [[Visualizing log level in Grafana]] |
+| `propertiesAsStructuredMetadata` | `string[]` | array of strings | `[]` | Property names attached as per-line structured metadata - see [[Structured metadata]] |
+| `handleLogLevelAsLabel` | `bool` | boolean | `true` | Adds the `level` label - see [[Visualizing log level in Grafana]] |
 | `credentials` | `LokiCredentials` | object | `null` | Basic-auth credentials, e.g. `{ "login": "...", "password": "..." }` |
-| `tenant` | `string` | string | `null` | Sets the `X-Scope-OrgID` header; validated at startup — see [[Authentication and multi-tenancy]] |
-| `traceIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` — see [[Trace and span enrichment]] |
-| `spanIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` — see [[Trace and span enrichment]] |
+| `tenant` | `string` | string | `null` | Sets the `X-Scope-OrgID` header; validated at startup - see [[Authentication and multi-tenancy]] |
+| `traceIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` - see [[Trace and span enrichment]] |
+| `spanIdMode` | `LokiFieldDestination` | string | `None` | `None` / `Body` / `StructuredMetadata` - see [[Trace and span enrichment]] |
 | `batchSizeLimit` | `int` | integer | `1000` | Max events per HTTP POST |
 | `queueLimit` | `int` | integer | `50000` | Bounded in-memory queue; newest events dropped when full |
 | `period` | `TimeSpan?` | string | `1 s` | Flush interval; JSON value is an `"hh:mm:ss"` string (see notes) |
@@ -21,8 +21,8 @@ The sink integrates with [Serilog.Settings.Configuration](https://github.com/ser
 | `restrictedToMinimumLevel` | `LogEventLevel` | string | `Verbose` | e.g. `"Information"` (see [Enum.Parse](https://learn.microsoft.com/dotnet/api/system.enum.parse)) |
 | `textFormatter` | `ITextFormatter` | string | `LokiJsonTextFormatter` | Type name `"My.Namespace.MyType, MyAssembly"` (see notes) |
 | `exceptionFormatter` | `ILokiExceptionFormatter` | string | `LokiExceptionFormatter` | Type name `"My.Namespace.MyType, MyAssembly"` (see [[Custom exception formatting]]) |
-| `httpClient` | `HttpClient` | — | `null` | Code-only; not configurable from JSON |
-| `httpMessageHandler` | `HttpMessageHandler` | — | `null` | Code-only; not configurable from JSON |
+| `httpClient` | `HttpClient` | - | `null` | Code-only; not configurable from JSON |
+| `httpMessageHandler` | `HttpMessageHandler` | - | `null` | Code-only; not configurable from JSON |
 
 ## Notes
 

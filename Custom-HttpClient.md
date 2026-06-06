@@ -1,8 +1,8 @@
-v9 removes the `ILokiHttpClient` hierarchy (`BaseLokiHttpClient`, `LokiHttpClient`, `LokiGzipHttpClient`). The sink now works with a standard `System.Net.Http.HttpClient`, so any cross-cutting behaviour — gzip, retries, mTLS, bearer auth — is added with the normal .NET building blocks.
+v9 removes the `ILokiHttpClient` hierarchy (`BaseLokiHttpClient`, `LokiHttpClient`, `LokiGzipHttpClient`). The sink now works with a standard `System.Net.Http.HttpClient`, so any cross-cutting behaviour - gzip, retries, mTLS, bearer auth - is added with the normal .NET building blocks.
 
 ## Two injection points
 
-### `httpMessageHandler` — the sink owns the client
+### `httpMessageHandler` - the sink owns the client
 Pass an `HttpMessageHandler` and the sink builds and owns the `HttpClient` around it. The sink still applies basic auth (`credentials`) and the `tenant` header.
 
 ```csharp
@@ -11,8 +11,8 @@ Pass an `HttpMessageHandler` and the sink builds and owns the `HttpClient` aroun
     httpMessageHandler: new GzipHandler())
 ```
 
-### `httpClient` — you own the client
-Pass a fully built `HttpClient` (for example from `IHttpClientFactory`). The sink **never disposes an injected client**, and does **not** add auth/tenant headers to it — configure those yourself.
+### `httpClient` - you own the client
+Pass a fully built `HttpClient` (for example from `IHttpClientFactory`). The sink **never disposes an injected client**, and does **not** add auth/tenant headers to it - configure those yourself.
 
 ```csharp
 var httpClient = httpClientFactory.CreateClient("loki");

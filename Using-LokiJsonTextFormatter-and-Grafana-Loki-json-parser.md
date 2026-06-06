@@ -8,7 +8,7 @@ From [Loki 2.0](https://grafana.com/blog/2020/10/28/loki-2.0-released-transform-
 
 From _Serilog.Sinks.Grafana.Loki_ v8.0.0 `LokiJsonTextFormatter` is used as a default formatter in the sink.
 
-> **V9 notes:** each JSON line contains `Message`, `MessageTemplate`, every event property, an optional `Exception` object (see [[Custom exception formatting]]) and — when enabled — `TraceId` / `SpanId` (see [[Trace and span enrichment]]). Property names that collide with these reserved keys are prefixed with `_` (e.g. a property named `Message` is emitted as `_Message`).
+> **V9 notes:** each JSON line contains `Message`, `MessageTemplate`, every event property, an optional `Exception` object (see [[Custom exception formatting]]) and - when enabled - `TraceId` / `SpanId` (see [[Trace and span enrichment]]). Property names that collide with these reserved keys are prefixed with `_` (e.g. a property named `Message` is emitted as `_Message`).
 
 ## How it works?
 

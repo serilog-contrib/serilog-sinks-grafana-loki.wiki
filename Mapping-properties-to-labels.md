@@ -25,4 +25,4 @@ From v8 we propose you a clear way - you define only properties that should be m
 
 ## High-cardinality properties: use structured metadata
 
-`propertiesAsLabels` is for **low-cardinality** values — every distinct label value creates a new stream, so promoting something like `RequestId` or `UserId` recreates the high-cardinality problem described above. For values you still want to filter on but that change on (almost) every event, use [[Structured metadata]] instead: it is queryable like a label but is **not** indexed, so it carries no cardinality cost.
+`propertiesAsLabels` is for **low-cardinality** values - every distinct label value creates a new stream, so promoting something like `RequestId` or `UserId` recreates the high-cardinality problem described above. For values you still want to filter on but that change on (almost) every event, use [[Structured metadata]] instead: it is queryable like a label but is **not** indexed, so it carries no cardinality cost.

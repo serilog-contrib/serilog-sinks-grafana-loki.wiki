@@ -1,16 +1,16 @@
-[Structured metadata](https://grafana.com/docs/loki/latest/get-started/labels/structured-metadata/) lets you attach key/value pairs to an individual log line **without** turning them into stream labels. It is the third place a value can live in a Loki push — alongside labels and the log body — and for high-cardinality data it is usually the right one.
+[Structured metadata](https://grafana.com/docs/loki/latest/get-started/labels/structured-metadata/) lets you attach key/value pairs to an individual log line **without** turning them into stream labels. It is the third place a value can live in a Loki push - alongside labels and the log body - and for high-cardinality data it is usually the right one.
 
 ## The three places a value can live
 
 | | Stream labels | Structured metadata | Log body (JSON) |
 | --- | --- | --- | --- |
 | Sink option | `labels`, `propertiesAsLabels` | `propertiesAsStructuredMetadata`, `traceIdMode`/`spanIdMode` | the formatter (everything else) |
-| Indexed? | **Yes** — defines the stream | No | No |
-| Cardinality cost? | **Yes** — each distinct value is a new stream | None | None |
+| Indexed? | **Yes** - defines the stream | No | No |
+| Cardinality cost? | **Yes** - each distinct value is a new stream | None | None |
 | How you query it | label selector `{app="web_app"}` | label filter, no parser stage | needs a `json` parser stage |
 | Best for | low-cardinality, stable (app, env, level) | high-cardinality you still filter on (request / user / trace IDs) | the full structured payload |
 
-The key insight: **structured metadata is filterable like a label but free of a label's cardinality cost.** It is not indexed, so attaching a unique `RequestId` to every line does **not** create a stream per request — the trap described in [[Mapping properties to labels]].
+The key insight: **structured metadata is filterable like a label but free of a label's cardinality cost.** It is not indexed, so attaching a unique `RequestId` to every line does **not** create a stream per request - the trap described in [[Mapping properties to labels]].
 
 ## Properties as structured metadata
 
@@ -34,7 +34,7 @@ The key insight: **structured metadata is filterable like a label but free of a 
 }
 ```
 
-A promoted property is **also kept in the log body** (the same rule `propertiesAsLabels` follows), so nothing is lost. Property names follow the same key sanitisation as labels — a key starting with a digit, such as `0`, becomes `param0` — and values are rendered as strings.
+A promoted property is **also kept in the log body** (the same rule `propertiesAsLabels` follows), so nothing is lost. Property names follow the same key sanitisation as labels - a key starting with a digit, such as `0`, becomes `param0` - and values are rendered as strings.
 
 ## Trace and span IDs
 
@@ -95,10 +95,10 @@ Structured metadata is a relatively new Loki capability, so the receiver has to 
 
 Loki also enforces per-line limits (configurable via `limits_config`): by default roughly **64 KB** of metadata and **128** entries per line.
 
-> **If the receiver does not accept structured metadata, it rejects the whole push with HTTP 400** (for example `structured metadata is disabled`). The sink reports the failure through `Serilog.SelfLog`, and the batch is retried or dropped per your `retryTimeLimit`. These options are **opt-in and off by default** precisely so the sink stays compatible with any Loki version out of the box — turn them on only once you know your Loki accepts them.
+> **If the receiver does not accept structured metadata, it rejects the whole push with HTTP 400** (for example `structured metadata is disabled`). The sink reports the failure through `Serilog.SelfLog`, and the batch is retried or dropped per your `retryTimeLimit`. These options are **opt-in and off by default** precisely so the sink stays compatible with any Loki version out of the box - turn them on only once you know your Loki accepts them.
 
 ## See also
 
-- [[Mapping properties to labels]] — the indexed sibling, and when a label is the wrong choice
-- [[Trace and span enrichment]] — the full `traceIdMode` / `spanIdMode` story
-- [[Application settings]] — every option as JSON
+- [[Mapping properties to labels]] - the indexed sibling, and when a label is the wrong choice
+- [[Trace and span enrichment]] - the full `traceIdMode` / `spanIdMode` story
+- [[Application settings]] - every option as JSON

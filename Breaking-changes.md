@@ -16,21 +16,21 @@ v9 is a ground-up rewrite of the sink in **F#**, with a public API that stays id
 * `queueLimit` is now **bounded by default (50 000)** instead of unbounded
 
 ### Behaviour
-* `Fatal` is now rendered as `fatal` (was `critical`) — update dashboards/alerts
+* `Fatal` is now rendered as `fatal` (was `critical`) - update dashboards/alerts
 * Properties promoted via `propertiesAsLabels` are now **kept in the log body** as well
 * Reserved body keys (`Message`, `MessageTemplate`, `Exception`, `TraceId`, `SpanId`) are collision-prefixed with `_`
 * Delivery uses Serilog native batching: failed batches are retried with exponential backoff up to `retryTimeLimit` (default 10 min), then dropped; emission is fully async (no dispose deadlock)
 * The `uri` is validated at logger-configuration time (throws `ArgumentException`)
-* The `tenant` is also validated at logger-configuration time, now against [Loki's documented tenant ID rules](https://grafana.com/docs/loki/latest/operations/multi-tenancy/): alphanumerics plus `!-_.*'()`, at most 150 bytes, and not `.` or `..` (throws `ArgumentException`). v8 used a slightly different rule set — it rejected `..` anywhere in the value (now only the exact values `.`/`..` are rejected, per the docs) and had no length cap
+* The `tenant` is also validated at logger-configuration time, now against [Loki's documented tenant ID rules](https://grafana.com/docs/loki/latest/operations/multi-tenancy/): alphanumerics plus `!-_.*'()`, at most 150 bytes, and not `.` or `..` (throws `ArgumentException`). v8 used a slightly different rule set - it rejected `..` anywhere in the value (now only the exact values `.`/`..` are rejected, per the docs) and had no length cap
 
 ### HTTP client
 * Removed `ILokiHttpClient` / `BaseLokiHttpClient` / `LokiHttpClient` / `LokiGzipHttpClient`
-* Inject a standard `HttpClient` (`httpClient`) or `HttpMessageHandler` (`httpMessageHandler`) instead; gzip is now a `DelegatingHandler` — see [[Custom HttpClient]]
+* Inject a standard `HttpClient` (`httpClient`) or `HttpMessageHandler` (`httpMessageHandler`) instead; gzip is now a `DelegatingHandler` - see [[Custom HttpClient]]
 
 ### New features
-* `TraceId` / `SpanId` correlation via `traceIdMode` / `spanIdMode` (to the body or structured metadata) — see [[Trace and span enrichment]]
-* Structured metadata: per-line, non-indexed key/value pairs via `propertiesAsStructuredMetadata` — see [[Structured metadata]]
-* Pluggable exception serialization via `ILokiExceptionFormatter` — see [[Custom exception formatting]]
+* `TraceId` / `SpanId` correlation via `traceIdMode` / `spanIdMode` (to the body or structured metadata) - see [[Trace and span enrichment]]
+* Structured metadata: per-line, non-indexed key/value pairs via `propertiesAsStructuredMetadata` - see [[Structured metadata]]
+* Pluggable exception serialization via `ILokiExceptionFormatter` - see [[Custom exception formatting]]
 
 ## [v8](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/releases/tag/v8.0.0)
 * `LokiJsonTextFormatter` is used as a default text formatter. Removed property `outputTemplate`

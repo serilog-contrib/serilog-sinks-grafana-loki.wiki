@@ -3,7 +3,7 @@ v9 is a major release. This page is the practical checklist; see [[Breaking chan
 ## 1. Prerequisites
 * Move to `net8.0`, `net9.0` or `net10.0` (older targets are dropped)
 * Serilog `4.3.1+` is required
-* `FSharp.Core` arrives as a transitive dependency — nothing to do, just expect it in your output folder
+* `FSharp.Core` arrives as a transitive dependency - nothing to do, just expect it in your output folder
 
 ## 2. Update `appsettings.json`
 

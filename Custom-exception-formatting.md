@@ -11,7 +11,7 @@ public interface ILokiExceptionFormatter
 
 The sink writes the `Exception` property name for you; your implementation writes the value (object, string, etc.) using the supplied `Utf8JsonWriter`.
 
-## Default — `LokiExceptionFormatter`
+## Default - `LokiExceptionFormatter`
 
 Recursively writes `Type`, `Message`, `Source`, `StackTrace`, and inner exceptions (`InnerException`, or an `InnerExceptions` array for `AggregateException`). Recursion is depth-limited (20) to guard against cyclic inner-exception chains.
 
