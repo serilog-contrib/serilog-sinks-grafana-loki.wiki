@@ -1,4 +1,4 @@
-These numbers come from the BenchmarkDotNet suites in the [`benchmarks/`](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/tree/main/benchmarks) folder — see its README to reproduce them. Each sink is driven end to end through its **public** API, pushing batches of log events at an in-process transport that returns Loki's `204`. So what is measured is the sink's own work — serialization plus batching — with the network taken out of the picture.
+These numbers come from the BenchmarkDotNet suites in the [`benchmarks/`](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/tree/master/benchmarks) folder — see its README to reproduce them. Each sink is driven end to end through its **public** API, pushing batches of log events at an in-process transport that returns Loki's `204`. So what is measured is the sink's own work — serialization plus batching — with the network taken out of the picture.
 
 Three sinks are benchmarked:
 
@@ -46,6 +46,6 @@ Optional environment variables: `BENCH_FILTER` (a BenchmarkDotNet `--filter` glo
 ## See also
 
 - The [[V9 Optimization Log]] — the change-by-change record of how v9 reached these numbers
-- The [`benchmarks/`](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/tree/main/benchmarks) folder — methodology, full tables, and how to run them
+- The [`benchmarks/`](https://github.com/serilog-contrib/serilog-sinks-grafana-loki/tree/master/benchmarks) folder — methodology, full tables, and how to run them
 - [[Upgrading from v8 to v9]]
 - [[Breaking changes]]

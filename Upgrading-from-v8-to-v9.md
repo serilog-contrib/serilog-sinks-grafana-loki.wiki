@@ -13,7 +13,7 @@ v9 is a major release. This page is the practical checklist; see [[Breaking chan
 | `reservedPropertyRenamingStrategy` | removed |
 | `useInternalTimestamp` | removed |
 
-Also: `period` default is now `1s` (was `2s`); `queueLimit` is now bounded at `50000` by default.
+Also: `queueLimit` is now bounded at `50000` by default.
 
 ## 3. Update code
 * **Custom HTTP client:** replace any `ILokiHttpClient` / `LokiGzipHttpClient` implementation with a `DelegatingHandler` (or an injected `HttpClient`). See [[Custom HttpClient]].
@@ -23,7 +23,6 @@ Also: `period` default is now `1s` (was `2s`); `queueLimit` is now bounded at `5
 * **Reserved-property renaming is gone:** there is no renaming strategy; a body property whose name collides with a reserved key is prefixed with `_` (e.g. `_Message`).
 
 ## 4. Optionally adopt new features
-* Multi-tenancy: `tenant` → [[Authentication and multi-tenancy]]
 * Trace correlation: `traceIdMode` / `spanIdMode` → [[Trace and span enrichment]]
 * Structured metadata: `propertiesAsStructuredMetadata` → [[Structured metadata]]
 * Custom exception output: `exceptionFormatter` → [[Custom exception formatting]]

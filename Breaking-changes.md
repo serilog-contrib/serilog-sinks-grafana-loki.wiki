@@ -13,7 +13,6 @@ v9 is a ground-up rewrite of the sink in **F#**, with a public API that stays id
 * Removed `reservedPropertyRenamingStrategy` (and `IReservedPropertyRenamingStrategy`)
 * Removed `useInternalTimestamp`
 * Removed `leavePropertiesIntact`
-* `period` default changed from `2s` to `1s`, and it is now a `string` (`"hh:mm:ss"`)
 * `queueLimit` is now **bounded by default (50 000)** instead of unbounded
 
 ### Behaviour
@@ -22,13 +21,13 @@ v9 is a ground-up rewrite of the sink in **F#**, with a public API that stays id
 * Reserved body keys (`Message`, `MessageTemplate`, `Exception`, `TraceId`, `SpanId`) are collision-prefixed with `_`
 * Delivery uses Serilog native batching: failed batches are retried with exponential backoff up to `retryTimeLimit` (default 10 min), then dropped; emission is fully async (no dispose deadlock)
 * The `uri` is validated at logger-configuration time (throws `ArgumentException`)
+* An invalid `tenant` value no longer throws (v8 validated it with a regex and threw `ArgumentException`); the sink logs a warning to `SelfLog` and continues without the `X-Scope-OrgID` header
 
 ### HTTP client
 * Removed `ILokiHttpClient` / `BaseLokiHttpClient` / `LokiHttpClient` / `LokiGzipHttpClient`
 * Inject a standard `HttpClient` (`httpClient`) or `HttpMessageHandler` (`httpMessageHandler`) instead; gzip is now a `DelegatingHandler` — see [[Custom HttpClient]]
 
 ### New features
-* Multi-tenancy via `tenant` (`X-Scope-OrgID`) — see [[Authentication and multi-tenancy]]
 * `TraceId` / `SpanId` correlation via `traceIdMode` / `spanIdMode` (to the body or structured metadata) — see [[Trace and span enrichment]]
 * Structured metadata: per-line, non-indexed key/value pairs via `propertiesAsStructuredMetadata` — see [[Structured metadata]]
 * Pluggable exception serialization via `ILokiExceptionFormatter` — see [[Custom exception formatting]]
