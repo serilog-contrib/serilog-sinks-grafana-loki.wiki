@@ -14,6 +14,10 @@
 ## Features
 - [[Visualizing log level in Grafana]]
 
+## Performance
+- [[Benchmarks]]
+- [[V9 Optimization Log]]
+
 ## Upgrading
 - [[Upgrading from v8 to v9]]
 - [[Breaking changes]]
