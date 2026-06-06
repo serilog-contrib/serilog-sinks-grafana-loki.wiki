@@ -38,7 +38,9 @@ Set `tenant` to send Loki's `X-Scope-OrgID` header:
 }
 ```
 
-Like basic auth, the tenant header is only added to a client the sink owns; with an injected `httpClient`, add `X-Scope-OrgID` yourself. If the value cannot be set as a header (invalid characters), the sink logs a warning to `SelfLog` and continues without it.
+Like basic auth, the tenant header is only added to a client the sink owns; with an injected `httpClient`, add `X-Scope-OrgID` yourself.
+
+The tenant ID is validated at configuration time against [Loki's tenant ID rules](https://grafana.com/docs/loki/latest/operations/multi-tenancy/) — alphanumerics plus `!-_.*'()`, at most 150 bytes, and not `.` or `..` — an invalid value throws `ArgumentException` at `CreateLogger` time (the same fail-fast treatment as `uri`), instead of producing batches Loki would reject.
 
 ## Bearer tokens / OAuth2
 

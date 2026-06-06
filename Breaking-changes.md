@@ -21,7 +21,7 @@ v9 is a ground-up rewrite of the sink in **F#**, with a public API that stays id
 * Reserved body keys (`Message`, `MessageTemplate`, `Exception`, `TraceId`, `SpanId`) are collision-prefixed with `_`
 * Delivery uses Serilog native batching: failed batches are retried with exponential backoff up to `retryTimeLimit` (default 10 min), then dropped; emission is fully async (no dispose deadlock)
 * The `uri` is validated at logger-configuration time (throws `ArgumentException`)
-* An invalid `tenant` value no longer throws (v8 validated it with a regex and threw `ArgumentException`); the sink logs a warning to `SelfLog` and continues without the `X-Scope-OrgID` header
+* The `tenant` is also validated at logger-configuration time, now against [Loki's documented tenant ID rules](https://grafana.com/docs/loki/latest/operations/multi-tenancy/): alphanumerics plus `!-_.*'()`, at most 150 bytes, and not `.` or `..` (throws `ArgumentException`). v8 used a slightly different rule set — it rejected `..` anywhere in the value (now only the exact values `.`/`..` are rejected, per the docs) and had no length cap
 
 ### HTTP client
 * Removed `ILokiHttpClient` / `BaseLokiHttpClient` / `LokiHttpClient` / `LokiGzipHttpClient`
